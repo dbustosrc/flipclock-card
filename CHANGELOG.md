@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.0.1 - 2026-08-08
+
+- Fixed blank digit faces caused by resolving the face height against the enlarged digit font size.
+- Added a regression test for the clipped face geometry.
+
 ## 1.0.0 - 2026-08-08
 
 - Rewrote the card without the legacy FlipClock dependency.

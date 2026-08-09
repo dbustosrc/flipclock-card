@@ -1,6 +1,6 @@
 {
   "name": "flipclock-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A lightweight, drift-resistant flip clock card for Home Assistant dashboards.",
   "type": "module",
   "license": "MIT",

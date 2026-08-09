@@ -59,7 +59,12 @@ export class FlipClockDigit extends LitElement {
       left: 0;
       display: flex;
       width: 100%;
-      height: var(--flipclock-digit-height, 5.8em);
+      /*
+       * Each face is half the digit height, so 200% reconstructs the full
+       * face without resolving an em length against this element's much
+       * larger digit font size.
+       */
+      height: 200%;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
