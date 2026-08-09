@@ -1,4 +1,7 @@
-import { css, html, LitElement, type PropertyValues } from "lit";
+import { css, html, LitElement, unsafeCSS, type PropertyValues } from "lit";
+import interTightFontUrl from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?inline";
+
+const interTightFontSource = unsafeCSS(interTightFontUrl);
 
 export class FlipClockDigit extends LitElement {
   static override properties = {
@@ -8,24 +11,75 @@ export class FlipClockDigit extends LitElement {
   };
 
   static override styles = css`
+    @font-face {
+      font-family: "FlipClock Inter Tight";
+      src: url("${interTightFontSource}") format("woff2-variations");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+
     :host {
       display: inline-block;
       width: var(--flipclock-digit-width, 4.15em);
       height: var(--flipclock-digit-height, 5.8em);
-      perspective: 18em;
+      perspective: var(--flipclock-perspective, 22em);
       contain: layout paint style;
+      -webkit-font-smoothing: antialiased;
     }
 
     .digit {
       position: relative;
       width: 100%;
       height: 100%;
-      color: var(--flipclock-face-color, var(--primary-text-color, #202124));
-      filter: drop-shadow(var(--flipclock-digit-shadow, 0 0.18em 0.24em rgba(0, 0, 0, 0.22)));
-      font-family: var(--flipclock-font-family, "Arial Narrow", "Roboto Condensed", Arial, sans-serif);
+      border-radius: var(--flipclock-face-radius, 0.52em);
+      color: var(--flipclock-face-color, #d4d4d6);
+      font-family: var(
+        --flipclock-font-family,
+        "FlipClock Inter Tight",
+        "SF Pro Display",
+        "Helvetica Neue",
+        Arial,
+        sans-serif
+      );
       font-variant-numeric: tabular-nums;
-      font-weight: var(--flipclock-font-weight, 600);
+      font-weight: var(--flipclock-font-weight, 610);
       transform-style: preserve-3d;
+      box-shadow: var(
+        --flipclock-digit-shadow,
+        0 0.08em 0.16em rgba(0, 0, 0, 0.3),
+        0 0.34em 0.82em rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025)
+      );
+    }
+
+    .digit::before {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      border: 1px solid var(--flipclock-rim-color, rgba(255, 255, 255, 0.018));
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0.06em 0.13em rgba(255, 255, 255, 0.012),
+        inset 0 -0.1em 0.22em rgba(0, 0, 0, 0.14);
+      content: "";
+      pointer-events: none;
+    }
+
+    .digit::after {
+      position: absolute;
+      z-index: 9;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--flipclock-divider-color, #020203);
+      box-shadow:
+        0 -1px 0 rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.025);
+      content: "";
+      pointer-events: none;
+      transform: translateY(-1px);
     }
 
     .half {
@@ -34,24 +88,32 @@ export class FlipClockDigit extends LitElement {
       width: 100%;
       height: 50%;
       overflow: hidden;
-      background: var(
-        --flipclock-face-background,
-        var(--secondary-background-color, var(--card-background-color, #eceff1))
-      );
+      border-right: 1px solid rgba(255, 255, 255, 0.012);
+      border-left: 1px solid rgba(255, 255, 255, 0.012);
+      background-color: var(--flipclock-face-background, #111214);
       box-sizing: border-box;
     }
 
     .top {
       top: 0;
-      border-radius: var(--flipclock-face-radius, 0.34em) var(--flipclock-face-radius, 0.34em) 0 0;
-      border-bottom: 1px solid var(--flipclock-divider-color, var(--divider-color, rgba(127, 127, 127, 0.45)));
+      border-radius: var(--flipclock-face-radius, 0.52em) var(--flipclock-face-radius, 0.52em) 0 0;
+      background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.018),
+        rgba(255, 255, 255, 0.004) 72%,
+        rgba(0, 0, 0, 0.1)
+      );
     }
 
     .bottom {
       bottom: 0;
-      border-radius: 0 0 var(--flipclock-face-radius, 0.34em) var(--flipclock-face-radius, 0.34em);
-      border-top: 1px solid var(--flipclock-divider-color, var(--divider-color, rgba(127, 127, 127, 0.45)));
-      filter: brightness(0.97);
+      border-radius: 0 0 var(--flipclock-face-radius, 0.52em) var(--flipclock-face-radius, 0.52em);
+      background-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.12),
+        rgba(0, 0, 0, 0.045) 58%,
+        rgba(255, 255, 255, 0.008)
+      );
     }
 
     .value {
@@ -68,8 +130,17 @@ export class FlipClockDigit extends LitElement {
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      font-size: var(--flipclock-digit-font-size, 4.7em);
-      line-height: 1;
+      padding-top: 0.012em;
+      font-size: var(--flipclock-digit-font-size, 5.05em);
+      letter-spacing: -0.065em;
+      line-height: 0.92;
+      text-shadow: var(
+        --flipclock-text-shadow,
+        0 0.012em 0 rgba(255, 255, 255, 0.08),
+        0 0.035em 0.07em rgba(0, 0, 0, 0.26)
+      );
+      transform: scaleX(var(--flipclock-digit-scale-x, 0.94));
+      transform-origin: center;
       user-select: none;
     }
 
@@ -82,68 +153,97 @@ export class FlipClockDigit extends LitElement {
     }
 
     .flip-top {
-      z-index: 3;
+      z-index: 5;
       transform-origin: center bottom;
+      transform-style: preserve-3d;
       backface-visibility: hidden;
-      animation: fold-up var(--flipclock-animation-duration, 600ms) cubic-bezier(0.37, 0.01, 0.94, 0.35) both;
+      will-change: transform;
+      animation: fold-up var(--flipclock-animation-duration, 780ms) linear both;
+    }
+
+    .hold-bottom {
+      z-index: 4;
+      transform: translateZ(0.01px);
+      animation: release-bottom var(--flipclock-animation-duration, 780ms) linear both;
     }
 
     .flip-bottom {
-      z-index: 4;
+      z-index: 6;
       transform: rotateX(90deg);
       transform-origin: center top;
+      transform-style: preserve-3d;
       backface-visibility: hidden;
-      animation: fold-down var(--flipclock-animation-duration, 600ms) cubic-bezier(0.15, 0.45, 0.28, 1) both;
+      will-change: transform;
+      animation: fold-down var(--flipclock-animation-duration, 780ms) linear both;
     }
 
     .flip-top::after,
     .flip-bottom::after {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.24);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.62));
       content: "";
       pointer-events: none;
+      will-change: opacity;
     }
 
     .flip-top::after {
-      animation: shade-in var(--flipclock-animation-duration, 600ms) linear both;
+      animation: shade-in var(--flipclock-animation-duration, 780ms) linear both;
     }
 
     .flip-bottom::after {
-      animation: shade-out var(--flipclock-animation-duration, 600ms) linear both;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.08));
+      animation: shade-out var(--flipclock-animation-duration, 780ms) linear both;
     }
 
     @keyframes fold-up {
-      0%, 49.9% {
+      0% {
         transform: rotateX(0deg);
+        animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
       }
-      50%, 100% {
+      46%, 100% {
         transform: rotateX(-90deg);
       }
     }
 
     @keyframes fold-down {
-      0%, 49.9% {
+      0%, 45.9% {
         transform: rotateX(90deg);
       }
-      50%, 100% {
+      46% {
+        transform: rotateX(90deg);
+        animation-timing-function: cubic-bezier(0.18, 0.72, 0.24, 1);
+      }
+      100% {
         transform: rotateX(0deg);
+      }
+    }
+
+    @keyframes release-bottom {
+      0%, 45.9% {
+        visibility: visible;
+      }
+      46%, 100% {
+        visibility: hidden;
       }
     }
 
     @keyframes shade-in {
       0% { opacity: 0; }
-      50%, 100% { opacity: 0.42; }
+      42% { opacity: 0.72; }
+      46%, 100% { opacity: 0.84; }
     }
 
     @keyframes shade-out {
-      0%, 50% { opacity: 0.42; }
+      0%, 46% { opacity: 0.82; }
+      72% { opacity: 0.2; }
       100% { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .flip-top,
       .flip-bottom,
+      .hold-bottom,
       .flip-top::after,
       .flip-bottom::after {
         animation: none;
@@ -186,7 +286,7 @@ export class FlipClockDigit extends LitElement {
       this._finishTimer = window.setTimeout(() => {
         this._flipping = false;
         this._finishTimer = undefined;
-      }, 680);
+      }, 1_600);
     } else {
       this._previous = this.value;
       this._flipping = false;
@@ -200,16 +300,18 @@ export class FlipClockDigit extends LitElement {
   }
 
   protected override render() {
-    const bottomValue = this._flipping ? this._previous : this.value;
-
     return html`
       <div class="digit" aria-hidden="true">
         <div class="half top"><span class="value">${this.value}</span></div>
-        <div class="half bottom"><span class="value">${bottomValue}</span></div>
+        <div class="half bottom"><span class="value">${this.value}</span></div>
         ${this._flipping
           ? html`
               <div class="half top flip-top"><span class="value">${this._previous}</span></div>
-              <div class="half bottom flip-bottom"><span class="value">${this.value}</span></div>
+              <div class="half bottom hold-bottom"><span class="value">${this._previous}</span></div>
+              <div
+                class="half bottom flip-bottom"
+                @animationend=${this._finishFlip}
+              ><span class="value">${this.value}</span></div>
             `
           : null}
       </div>
@@ -222,6 +324,11 @@ export class FlipClockDigit extends LitElement {
       this._finishTimer = undefined;
     }
   }
+
+  private readonly _finishFlip = (): void => {
+    this._clearFinishTimer();
+    this._flipping = false;
+  };
 }
 
 if (!customElements.get("ha-flipclock-digit")) {

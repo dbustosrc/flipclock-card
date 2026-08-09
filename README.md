@@ -9,7 +9,7 @@ A lightweight flip clock card for Home Assistant dashboards. It preserves the vi
 - Exact minute-boundary updates when seconds are hidden.
 - Immediate resynchronization after page visibility, focus, or browser resume events.
 - Missed intervals snap to the current time instead of replaying stale animations.
-- Optional 12-hour mode, seconds, localized date, and additional timezones.
+- 24-hour display by default, optional seconds, localized date, and additional timezones.
 - No dependency on the legacy FlipClock library.
 
 ## Install with HACS
@@ -52,7 +52,7 @@ date:
 type: custom:flipclock-card
 title: Home
 time:
-  face: TwelveHourClock
+  face: TwentyFourHourClock
   showSeconds: true
 date:
   hidden: false
@@ -70,18 +70,17 @@ timezones:
 
 ## Theme variables
 
-The card inherits Home Assistant theme variables by default. These optional variables can refine its appearance from a theme or `card_mod`:
+The surrounding card continues to inherit the Home Assistant theme. The flip faces use their own matte palette so the clock remains consistent in light and dark mode. These optional variables can refine only the clock itself from a theme or `card_mod`:
 
 ```yaml
 card_mod:
   style: |
     ha-card {
-      --flipclock-face-background: var(--secondary-background-color);
-      --flipclock-face-color: var(--primary-text-color);
-      --flipclock-divider-color: var(--divider-color);
-      --flipclock-separator-color: var(--primary-text-color);
-      --flipclock-animation-duration: 600ms;
-      box-shadow: none;
+      --flipclock-face-background: #111214;
+      --flipclock-face-color: #d4d4d6;
+      --flipclock-divider-color: #020203;
+      --flipclock-separator-color: #a0a0a4;
+      --flipclock-animation-duration: 780ms;
     }
 ```
 
