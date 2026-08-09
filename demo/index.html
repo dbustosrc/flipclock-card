@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flipclock Card Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --primary-text-color: #202124;
+        --secondary-text-color: #5f6368;
+        --card-background-color: #ffffff;
+        --secondary-background-color: #edf0f2;
+        --divider-color: rgba(60, 64, 67, 0.32);
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary-text-color: #f1f3f4;
+        --secondary-text-color: #bdc1c6;
+        --card-background-color: #202124;
+        --secondary-background-color: #303134;
+        --divider-color: rgba(232, 234, 237, 0.25);
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--secondary-background-color);
+        color: var(--primary-text-color);
+        font-family: Arial, sans-serif;
+        transition: background 180ms ease;
+      }
+
+      main {
+        width: min(760px, calc(100% - 32px));
+        margin: 48px auto;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 16px;
+      }
+
+      button {
+        padding: 9px 14px;
+        border: 1px solid var(--divider-color);
+        border-radius: 10px;
+        background: var(--card-background-color);
+        color: var(--primary-text-color);
+        cursor: pointer;
+      }
+
+      ha-card {
+        display: block;
+        border: 1px solid var(--divider-color);
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+      }
+    </style>
+    <script type="module" src="../dist/flipclock-card.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="toolbar">
+        <button id="theme-toggle" type="button">Cambiar tema</button>
+      </div>
+      <flipclock-card id="clock"></flipclock-card>
+    </main>
+    <script type="module">
+      const clock = document.querySelector("#clock");
+      clock.hass = { language: "es", locale: { language: "es" } };
+      clock.setConfig({
+        type: "custom:flipclock-card",
+        time: { face: "TwentyFourHourClock", showSeconds: true },
+        date: {
+          hidden: false,
+          locale: "es",
+          format: { weekday: "long", day: "numeric", month: "short", year: "numeric" },
+        },
+      });
+      document.querySelector("#theme-toggle").addEventListener("click", () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      });
+    </script>
+  </body>
+</html>

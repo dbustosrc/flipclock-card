@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+
+# The compiled HACS resource is intentionally committed.
+!dist/
+!dist/flipclock-card.js
