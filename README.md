@@ -2,6 +2,8 @@
 
 A lightweight flip clock card for Home Assistant dashboards. It preserves the visual flip animation while deriving every displayed value from the current wall clock, so delayed browser timers cannot accumulate clock drift.
 
+![Flipclock Card showing a 24-hour clock](assets/flipclock-card-preview.png)
+
 ## Highlights
 
 - Automatic Home Assistant light and dark theme support.
